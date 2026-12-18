@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fi" style="--solid:#116657;--accent:#116657;--bright:#67dec5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>LogFold · TrustCore</title>
+<style>*{box-sizing:border-box}html{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--page);--ink:#172027;--page:#f4f6f7;--panel:#fff;--line:#dce1e4;--dim:#53616c;--fade:color-mix(in srgb,var(--accent) 9%,var(--panel));--bad:#a23022;color-scheme:light}
+body{margin:0}main{max-width:1180px;padding:0 32px 32px;margin:auto}button,textarea,input,select{font:inherit;color:inherit}button,.pick,select{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.3;border-radius:9px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}button:hover,.pick:hover{border-color:var(--accent);color:var(--accent)}button.primary{color:#fff;background:var(--solid);border-color:transparent}button.primary:hover{filter:brightness(1.13)}button:disabled,.pick:has(input:disabled){opacity:.42;cursor:default}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;margin:0}input[type=search],input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;padding:7px 9px;width:120px}input[type=search]{width:170px}textarea{width:100%;resize:vertical;display:block;padding:18px 20px;outline:none;border:none;background:var(--panel);min-height:110px;tab-size:3}textarea:focus{box-shadow:inset 0 0 0 2px var(--accent)}:focus-visible,.pick:focus-within{outline:2px solid var(--accent);outline-offset:3px}input[type=file]{opacity:0;width:1px;height:1px;position:absolute}
+header,.row,.actions,.inline,.heading{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.row,.heading{justify-content:space-between}header{border-bottom:1px solid var(--line);height:68px;font-weight:650;letter-spacing:-.3px}.mark{width:30px;height:30px;background:var(--solid);color:white;display:grid;place-items:center;border-radius:8px}.mark svg{width:22px;height:22px}.mini,small,.muted{color:var(--dim);font-size:13px;font-weight:450}.mini{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700}.local{font-size:12px;font-weight:550;color:var(--dim);letter-spacing:0}.local:before{content:'';display:inline-block;background:var(--accent);border-radius:50%;width:7px;height:7px;margin:0 7px 1px 0}
+.heading{margin:28px 0 22px;gap:14px}h1,h2,p{margin:0}h1{font-size:clamp(34px,4vw,47px);letter-spacing:-2.3px;line-height:1.15;font-weight:750;margin-bottom:5px}h2{font-size:16px;letter-spacing:-.3px}p{color:var(--dim)}.actions{gap:7px}.box,.stats{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--panel);box-shadow:0 3px 8px #13263504}.box>.row,.box>.tools{padding:14px 18px;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.grid>*{min-width:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px}.stat{padding:16px 22px;min-width:0}.stat+.stat{border-left:1px solid var(--line)}.stat strong{font-variant-numeric:tabular-nums;display:block;font-size:clamp(20px,2.4vw,30px);letter-spacing:-1px;overflow-wrap:anywhere;line-height:1.35}.stat:last-child{background:var(--fade);color:var(--accent)}.stat span{font-size:12px;color:var(--dim);display:block}.tag{font-size:12px;font-weight:650;color:var(--accent);background:var(--fade);border-radius:6px;padding:4px 8px}.mono,textarea,code{font:13px/1.7 ui-monospace,Consolas,"Liberation Mono",monospace}.settings,.tools{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:13px}.settings{margin-bottom:17px}.settings label,.tools label{display:flex;align-items:center;gap:7px;cursor:pointer}.foot{padding:12px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}.warn{color:var(--bad);white-space:pre-line;font-size:13px;margin:10px 0}.warn:empty{display:none}.gap{margin-top:16px}details{margin-top:20px;max-width:850px;font-size:14px}details p{margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--accent)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);font-weight:550;border-radius:12px;box-shadow:0 3px 12px #1122;text-align:center;padding:11px 20px;z-index:10;font-size:14px;max-width:90vw}#toast:empty{display:none}code{user-select:all;overflow-wrap:anywhere;color:var(--ink);background:var(--fade);padding:2px 6px;border-radius:4px}#output{background:color-mix(in srgb,var(--accent) 3%,var(--panel))}.gauge{height:5px;border-radius:5px;background:var(--line);margin-top:7px;overflow:hidden}.gauge i{display:block;height:100%;background:var(--accent)}[hidden]{display:none!important}.scroll{overflow:auto;max-height:430px}.item{padding:12px 18px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.item:last-child{border:0}.num{font-variant-numeric:tabular-nums}.smallbtn{padding:7px 10px}.timeline{padding:15px 18px;display:flex;align-items:end;height:77px;gap:3px;background:var(--fade)}.timeline i{flex:1;background:var(--accent);border-radius:2px 2px 0 0}.item b{font-weight:600}.line{white-space:pre-wrap;margin:3px 0}.dim{opacity:.6}
+@media(max-width:740px){main{padding:0 14px 28px}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.heading{margin:18px 0}header{height:55px}.mini{display:none}.stat{padding:12px 9px}.stat strong{font-size:19px;letter-spacing:-.7px}.stat span{font-size:11px}.row{gap:8px}.box>.row,.box>.tools,.item,.foot{padding:12px}.tools,.settings{gap:10px}textarea{padding:12px;font-size:13px;max-height:280px}.actions{width:100%}.actions>*{flex:auto}.heading p{font-size:14px}.scroll{max-height:375px}.local{font-size:11px}input[type=search]{width:130px}.smallbtn{padding:8px 9px}}
+@media(prefers-color-scheme:dark){html{--ink:#edf2f4;--panel:#192227;--line:#344248;--page:#11181c;--dim:#a7bac3;--accent:var(--bright)!important;--bad:#ff9b88;color-scheme:dark}}
+</style>
+</head><body>
+<main><header><div class="inline"><span class="mark"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h10M4 15h7M4 20h16M16 12l3 3 3-3"/></svg></span>TrustCore <span class="mini">/ Tools &nbsp;01</span></div><span class="local">Toimii offline</span></header>
+<div class="heading"><div><h1>LogFold</h1><p>Tiivistä toistuvat lokirivit ja peitä yleisiä tunnisteita ennen jakamista.</p></div>
+<div class="actions"><span id="mode" class="tag">Esimerkkiaineisto</span><button id="demo">Esimerkki</button><button id="clear">Tyhjennä</button></div></div>
+<div class="stats" id="stats"></div>
+<div class="settings">
+<label><input type="checkbox" id="mask" checked>Peitä tunnisteet</label>
+<label><input type="checkbox" id="fold" checked>Yhdistä peräkkäiset toistot</label>
+<label><input type="checkbox" id="stamps" checked>Ohita aikaleimat vertailussa</label>
+<label><input type="checkbox" id="errors">Vain virheet ja varoitukset</label>
+</div>
+<div class="grid">
+<section class="box">
+<div class="row"><h2>Alkuperäinen loki</h2><label class="pick">Avaa tiedosto<input id="file" type="file"></label></div>
+<textarea id="raw" aria-label="Alkuperäinen loki" rows="17" placeholder="Liitä loki tähän…" spellcheck="false" autocomplete="off"></textarea>
+<div class="foot" id="before"></div>
+</section>
+<section class="box"><div class="row"><h2>Tiivistelmä</h2><div class="inline"><button id="copy">Kopioi</button><button id="export" class="primary">Tallenna TXT</button></div></div>
+<textarea id="output" aria-label="Tiivistelmä" rows="17" readonly spellcheck="false"></textarea>
+<div class="foot"><div id="after"></div><div class="gauge"><i id="ratio"></i></div></div></section>
+</div>
+<p class="warn" id="warn"></p>
+<details><summary>Mitä poistuu ja mitä jää näkyviin?</summary>
+<p>Peitto tunnistaa tavallisia avaimia, Authorization-otsikoita, sähköpostiosoitteita, IPv4-osoitteita ja käyttäjähakemistojen nimiä. Samalle arvolle annetaan sama tunniste. Kaikki salaisuudet eivät välttämättä tunnistu. Tarkista tulos ennen jakamista.</p>
+<p>Toistot ryhmitellään alkuperäisten rivien perusteella. Aikaleiman ohitus säilyttää ensimmäisen aikaleiman. Virhesuodatin tunnistaa yleisiä englanninkielisiä lokitasoja sekä sanat virhe ja varoitus. Se voi poistaa virheen ympärillä olevia rivejä. Koko mitataan UTF-8-tavuina.</p></details>
+
+<div class="gap"><small>Tiedot käsitellään tällä laitteella. Tallenna tulos ennen sulkemista. &nbsp; · &nbsp; LogFold 0.1.0</small></div>
+</main><div id="toast" role="status"></div>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const show=(id,val)=>{$(id).textContent=String(val)};
+const n=(x,p=0)=>x.toLocaleString('fi-FI',{maximumFractionDigits:p});
+function stats(...items){
+  $('stats').replaceChildren(...items.map(([label,value])=>{
+    const d=document.createElement('div');d.className='stat';
+    const a=document.createElement('span'),b=document.createElement('strong');
+    a.textContent=label;b.textContent=value;d.append(a,b);return d;
+  }));
+}
+function el(tag,txt='',cls=''){
+  const d=document.createElement(tag);d.textContent=txt;d.className=cls;return d;
+}
+function toast(msg){
+  clearTimeout(toast.timer);show('toast',msg);toast.timer=setTimeout(()=>show('toast',''),3500);
+}
+function download(name,text,type='text/plain'){
+  if(!text)return;
+  if(window.LocalExport){window.LocalExport.save(name,text);return}
+  const a=el('a');a.download=name;
+  a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+async function copy(text){
+  if(!text)return;
+  try{await navigator.clipboard.writeText(text);toast('Kopioitu leikepöydälle')}
+  catch{
+    const ta=el('textarea');ta.style.position='fixed';ta.style.left='-9999px';ta.value=text;
+    document.body.append(ta);ta.focus();ta.select();
+    try{if(!document.execCommand('copy'))throw Error();toast('Kopioitu leikepöydälle')}
+    catch{toast('Kopiointi ei onnistunut. Tallenna tiedosto.')}finally{ta.remove()}
+  }
+}
+function loadFile(id,target,after){
+  $(id).onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{
+      if(f.size>2*1024*1024)throw Error('Enimmäiskoko on 2 MiB.');
+      const bytes=new Uint8Array(await f.arrayBuffer());
+      let txt;
+      if(bytes[0]===255&&bytes[1]===254)txt=new TextDecoder('utf-16le').decode(bytes);
+      else if(bytes[0]===254&&bytes[1]===255)txt=new TextDecoder('utf-16be').decode(bytes);
+      else{
+        try{txt=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+        catch{txt=new TextDecoder('windows-1252').decode(bytes);toast('Käytettiin Windows-1252-merkistöä. Tarkista ääkköset.')}
+      }
+      if(txt.includes('\0'))throw Error('Valitse tekstitiedosto.');
+      $(target).value=txt;after();
+    }catch(err){toast(err.message||'Tiedostoa ei voitu avata.')}
+    finally{e.target.value=''}
+  }
+}
+function resetStatus(isDemo=false){
+  show('mode',isDemo?'Esimerkkiaineisto':'Oma aineisto');
+}
+function live(ids,fn){
+  let timer;
+  for(const id of ids)$(id).oninput=()=>{clearTimeout(timer);timer=setTimeout(fn,110)};
+}
+function bind(demo,clear,render){
+  $('demo').onclick=()=>{demo();resetStatus(true);render()};
+  $('clear').onclick=()=>{clear();resetStatus();render()};
+  for(const node of document.querySelectorAll('textarea:not([readonly])'))node.addEventListener('input',()=>resetStatus());
+  $('demo').click();
+}
+
+function compact(input,{mask,fold,stamps,errors}){
+  let hits=0,hidden=0,collapsed=0;
+  const ids=new Map();
+  function tag(type,secret){
+    const key=type+'\0'+secret;
+    if(!ids.has(key))ids.set(key,'['+type+'-'+(ids.size+1)+']');
+    hits++;return ids.get(key);
+  }
+  function clean(line){
+    if(!mask)return line;
+    return line
+      .replace(/((?:proxy-)?authorization\s*[:=]\s*["']?(?:bearer|basic|token)?\s*)[^"'\s,;]+/gi,(m,p)=>p+tag('AUTH',m.slice(p.length)))
+      .replace(/((?:\b(?:password|passwd|secret|access[_-]?token|refresh[_-]?token|api[_-]?key|token|client[_-]?secret)\b)["']?\s*[:=]\s*)("[^"]*"|'[^']*'|[^\s,;&]+)/gi,(m,p,s)=>p+tag('AVAIN',s))
+      .replace(/\b(?:sk-[a-zA-Z0-9_-]{9,}|gh[pousr]_[a-zA-Z0-9_]{10,}|github_pat_[\w-]{12,}|AKIA[A-Z0-9]{16})\b/g,s=>tag('AVAIN',s))
+      .replace(/\b[\w.+%-]{1,128}@[\w.-]{1,180}\.[a-z]{2,30}\b/gi,s=>tag('MAIL',s))
+      .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,s=>s.split('.').every(x=>Number(x)<=255)?tag('IP',s):s)
+      .replace(/([/\\](?:home|Users)[/\\])([^/\\\s]+)/gi,(m,p,s)=>p+tag('KÄYTTÄJÄ',s));
+  }
+  const lines=input?input.replace(/\r\n?/g,'\n').split('\n'):[];
+  const out=[];
+  let last=null;
+  for(const raw of lines){
+    const line=raw.replace(/\x1b\[[\d;]*m/g,'');
+    if(errors&&!/\b(error|err|warn(?:ing)?|fatal|exception|panic|fail(?:ed|ure)?|virhe|varoitus|critical|traceback)\b/i.test(line)){
+      hidden++; last=null;continue;
+    }
+    const key=stamps?line.replace(/^\[?(?:\d{4}-\d\d-\d\d[T ])?\d\d:\d\d:\d\d(?:[.,]\d+)?(?:Z|[+-]\d\d:?\d\d)?\]?\s+/,''):line;
+    const value=clean(line);
+    if(fold&&last&&last.key===key){last.count++;collapsed++;continue}
+    last={key,value,count:1};out.push(last);
+  }
+  return {text:out.map(x=>x.value+(x.count>1?'  ×'+x.count:'')).join('\n'),lines:lines.length,kept:out.length,hits,hidden,collapsed};
+}
+const bytes=s=>new TextEncoder().encode(s).length;
+function render(){
+  const raw=$('raw').value;
+  const opts=Object.fromEntries(['mask','fold','stamps','errors'].map(k=>[k,$(k).checked]));
+  const o=compact(raw,opts);
+  $('output').value=o.text;
+  const a=bytes(raw),b=bytes(o.text),saved=a?100*(a-b)/a:0;
+  stats(['Rivejä',n(o.lines)+' → '+n(o.kept)],['Peittoja',n(o.hits)],[saved<0?'Koko kasvoi':'Tilaa säästyi',n(Math.abs(saved),1)+' %']);
+  show('before',n(a)+' tavua · '+n(o.hidden)+' suodatettu · '+n(o.collapsed)+' toistoa yhdistetty');
+  show('after',n(b)+' tavua · '+n(a?b/a*100:0,1)+' % alkuperäisestä');
+  $('ratio').style.width=Math.min(100,a?100*b/a:0)+'%';
+  show('warn',opts.mask?'Tarkista tulos ennen jakamista. Peitto ei tunnista kaikkia salaisuuksia.':'Peitto on pois päältä. Tulos voi sisältää tunnisteita.');
+  $('export').disabled=$('copy').disabled=!o.text;
+}
+$('copy').onclick=()=>{render();copy($('output').value)};
+$('export').onclick=()=>{render();download('LogFold.txt',$('output').value)};
+loadFile('file','raw',()=>{resetStatus();render()});
+live(['raw','mask','fold','stamps','errors'],render);
+bind(()=>{
+  $('raw').value=['09:04:10 INFO  Käynnistys /home/demo/app','09:04:11 INFO  test@example.invalid',
+    '09:04:12 INFO  Authorization: Bearer fake_example_only',
+    ...Array.from({length:9},(_,i)=>'09:04:'+(13+i)+' WARN  192.0.2.4 ei vastaa'),
+    '09:04:22 ERROR Yhteyden aikakatkaisu','09:04:23 INFO  Käynnistetään uudelleen','09:04:24 INFO  192.0.2.4 vastaa'].join('\n');
+  for(const k of ['mask','fold','stamps'])$(k).checked=true;
+  $('errors').checked=false;
+},()=>{$('raw').value=''},render);
+</script></body></html>
